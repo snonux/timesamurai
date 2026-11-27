@@ -260,9 +260,11 @@ func runLegacySessionActions(cmd *cobra.Command, lf *legacyFlags, tags []string,
 
 // runLegacyMutation calls a sessionAction (worktime.Start or worktime.Stop)
 // and reports the result the same way every other mutating verb in this
-// package does, via printEntryResult.
+// package does, via printEntryResult. Like runSession it keeps the
+// ~/.timesamurai_work_started marker in step via syncWorkMarker.
 func runLegacyMutation(ctx context.Context, cmd *cobra.Command, rt *runtime, verb string, tags []string, at time.Time, descr string, action sessionAction) error {
 	entry, err := action(ctx, rt.store, rt.cfg.Accounting, rt.host, tags, at, descr)
+	syncWorkMarker(cmd, rt, verb, err)
 	if err != nil {
 		return fmt.Errorf("%s: %w", verb, err)
 	}

@@ -38,6 +38,9 @@ func newScratchStore(t *testing.T) string {
 	t.Setenv("NO_COLOR", "")
 	t.Setenv("TIMESAMURAI_COLOR", "")
 	t.Setenv("XDG_CONFIG_HOME", t.TempDir())
+	// start/stop maintain ~/.timesamurai_work_started: point HOME at
+	// scratch space so no test touches the developer's real marker.
+	t.Setenv("HOME", t.TempDir())
 	return t.TempDir()
 }
 

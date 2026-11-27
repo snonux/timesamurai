@@ -5,7 +5,7 @@
 `timesamurai` is a JSONL-backed worktime tracking tool: it tracks work, breaks, and time off
 as an append-only JSONL log per host.
 
-Current version: `v0.10.3`. Tracking, crediting/debiting, report/list/search,
+Current version: `v0.11.1`. Tracking, crediting/debiting, report/list/search,
 modify/delete/undo/edit, migrate/export/import, a legacy flag shim, and shell completions
 are all implemented and tested. Ongoing work is now maintenance and small fixes rather than
 new subsystems.
@@ -31,6 +31,11 @@ timesamurai completion                    generate shell completion scripts
 ```
 
 Run `timesamurai --help` or `timesamurai work <command> --help` for full flag details.
+
+`work start` creates the empty marker file `~/.timesamurai_work_started` and
+`work stop` removes it (likewise the `login`/`logout` aliases and the legacy
+`--login`/`--logout` flags), so shell prompts can test for it cheaply. Entries
+recorded with `--host` for another machine leave the marker alone.
 
 ## Terminal colors
 

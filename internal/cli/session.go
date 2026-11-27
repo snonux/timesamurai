@@ -39,7 +39,8 @@ func newSessionCmd(use, short string, hidden bool, verb string, action sessionAc
 	return cmd
 }
 
-// runSession parses --at, opens the runtime, and invokes action -- split out
+// runSession parses --at, opens the runtime, invokes action and keeps the
+// ~/.timesamurai_work_started marker in step (syncWorkMarker) -- split out
 // of newSessionCmd's RunE closure so that closure stays a one-liner and this
 // function reads top-to-bottom as "validate cheap inputs, then touch disk".
 func runSession(cmd *cobra.Command, verb string, action sessionAction, at, descr string, tags []string) error {
@@ -52,6 +53,7 @@ func runSession(cmd *cobra.Command, verb string, action sessionAction, at, descr
 		return err
 	}
 	entry, err := action(cmdContext(cmd), rt.store, rt.cfg.Accounting, rt.host, tags, atTime, descr)
+	syncWorkMarker(cmd, rt, verb, err)
 	if err != nil {
 		return fmt.Errorf("%s: %w", verb, err)
 	}
