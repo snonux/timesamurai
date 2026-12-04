@@ -9,7 +9,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/snonux/timesamurai/internal/ansi"
+	"git.buetow.org/timesamurai/internal/ansi"
 )
 
 func TestHasNoColorFlag(t *testing.T) {

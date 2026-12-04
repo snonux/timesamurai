@@ -12,10 +12,10 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/snonux/timesamurai/internal/ansi"
-	"github.com/snonux/timesamurai/internal/config"
-	"github.com/snonux/timesamurai/internal/pathutil"
-	"github.com/snonux/timesamurai/internal/worktime"
+	"git.buetow.org/timesamurai/internal/ansi"
+	"git.buetow.org/timesamurai/internal/config"
+	"git.buetow.org/timesamurai/internal/pathutil"
+	"git.buetow.org/timesamurai/internal/worktime"
 )
 
 // runtime bundles the config, opened store, resolved hostname, verbose

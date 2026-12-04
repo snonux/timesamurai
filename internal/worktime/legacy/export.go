@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/snonux/timesamurai/internal/worktime"
+	"git.buetow.org/timesamurai/internal/worktime"
 )
 
 // ErrExportWouldDiscard is the sentinel wrapped by ExportHost's error when

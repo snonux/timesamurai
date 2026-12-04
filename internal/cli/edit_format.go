@@ -6,8 +6,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/snonux/timesamurai/internal/timefmt"
-	"github.com/snonux/timesamurai/internal/worktime"
+	"git.buetow.org/timesamurai/internal/timefmt"
+	"git.buetow.org/timesamurai/internal/worktime"
 )
 
 // This file implements the edit-block text protocol `work edit` (edit.go)

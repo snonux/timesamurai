@@ -5,7 +5,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/snonux/timesamurai/internal/worktime"
+	"git.buetow.org/timesamurai/internal/worktime"
 )
 
 func (c *Config) mergeWith(other *overlay) {

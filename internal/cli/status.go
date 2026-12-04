@@ -5,8 +5,8 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/snonux/timesamurai/internal/ansi"
-	"github.com/snonux/timesamurai/internal/worktime"
+	"git.buetow.org/timesamurai/internal/ansi"
+	"git.buetow.org/timesamurai/internal/worktime"
 )
 
 // newStatusCmd builds `work status`, showing every category with an open

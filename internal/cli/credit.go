@@ -7,8 +7,8 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/snonux/timesamurai/internal/timefmt"
-	"github.com/snonux/timesamurai/internal/worktime"
+	"git.buetow.org/timesamurai/internal/timefmt"
+	"git.buetow.org/timesamurai/internal/worktime"
 )
 
 // dayOffHours is the fixed day-off credit, matching the pre-rewrite tool's

@@ -6,7 +6,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/snonux/timesamurai/internal/worktime/legacy"
+	"git.buetow.org/timesamurai/internal/worktime/legacy"
 )
 
 // newMigrateCmd builds `work migrate [--force]`, the one-shot import of

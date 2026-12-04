@@ -3,7 +3,7 @@ package config
 import (
 	"slices"
 
-	"github.com/snonux/timesamurai/internal/worktime"
+	"git.buetow.org/timesamurai/internal/worktime"
 )
 
 const (

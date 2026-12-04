@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/snonux/timesamurai/internal/worktime"
+	"git.buetow.org/timesamurai/internal/worktime"
 )
 
 // This is the JSONL-era home for what the pre-rewrite package's

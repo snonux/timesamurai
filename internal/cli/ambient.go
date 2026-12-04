@@ -15,9 +15,9 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/snonux/timesamurai/internal/ansi"
-	"github.com/snonux/timesamurai/internal/config"
-	"github.com/snonux/timesamurai/internal/pathutil"
+	"git.buetow.org/timesamurai/internal/ansi"
+	"git.buetow.org/timesamurai/internal/config"
+	"git.buetow.org/timesamurai/internal/pathutil"
 )
 
 // AmbientInputs is what AmbientTheme resolves a theme from.

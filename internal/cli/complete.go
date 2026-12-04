@@ -21,7 +21,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/snonux/timesamurai/internal/worktime"
+	"git.buetow.org/timesamurai/internal/worktime"
 )
 
 // maxAddressCompletions caps how many <host>:<id> candidates a single Tab

@@ -7,9 +7,9 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/snonux/timesamurai/internal/ansi"
-	"github.com/snonux/timesamurai/internal/timefmt"
-	"github.com/snonux/timesamurai/internal/worktime"
+	"git.buetow.org/timesamurai/internal/ansi"
+	"git.buetow.org/timesamurai/internal/timefmt"
+	"git.buetow.org/timesamurai/internal/worktime"
 )
 
 // addAtDescrFlags registers the --at and --descr/-d flags shared by every

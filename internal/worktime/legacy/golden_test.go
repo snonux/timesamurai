@@ -12,8 +12,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/snonux/timesamurai/internal/config"
-	"github.com/snonux/timesamurai/internal/worktime"
+	"git.buetow.org/timesamurai/internal/config"
+	"git.buetow.org/timesamurai/internal/worktime"
 )
 
 // This file is the capstone parity check for the whole worktime rewrite

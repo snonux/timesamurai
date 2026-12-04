@@ -27,8 +27,8 @@ import (
 	"github.com/spf13/cobra"
 	"github.com/spf13/pflag"
 
-	"github.com/snonux/timesamurai/internal/timefmt"
-	"github.com/snonux/timesamurai/internal/worktime"
+	"git.buetow.org/timesamurai/internal/timefmt"
+	"git.buetow.org/timesamurai/internal/worktime"
 )
 
 // legacyFlags holds every worktime.rb flag this shim recognizes, bound to

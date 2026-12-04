@@ -4,7 +4,7 @@ package config
 import (
 	"io"
 
-	"github.com/snonux/timesamurai/internal/worktime"
+	"git.buetow.org/timesamurai/internal/worktime"
 )
 
 // Config holds runtime settings loaded from defaults, config.toml, and env.

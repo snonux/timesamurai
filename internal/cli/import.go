@@ -13,8 +13,8 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/snonux/timesamurai/internal/timefmt"
-	"github.com/snonux/timesamurai/internal/worktime"
+	"git.buetow.org/timesamurai/internal/timefmt"
+	"git.buetow.org/timesamurai/internal/worktime"
 )
 
 // importSecondsPerHour converts the fractional hour values report.txt lines

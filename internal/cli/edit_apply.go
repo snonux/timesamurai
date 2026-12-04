@@ -7,7 +7,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/snonux/timesamurai/internal/worktime"
+	"git.buetow.org/timesamurai/internal/worktime"
 )
 
 // This file applies the editOps edit_format.go's diffEditBlock produces to

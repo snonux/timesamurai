@@ -9,8 +9,8 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/snonux/timesamurai/internal/ansi"
-	"github.com/snonux/timesamurai/internal/worktime"
+	"git.buetow.org/timesamurai/internal/ansi"
+	"git.buetow.org/timesamurai/internal/worktime"
 )
 
 // workMarkerName is the file, relative to $HOME, that exists while work is

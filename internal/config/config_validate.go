@@ -5,8 +5,8 @@ import (
 	"math"
 	"strings"
 
-	"github.com/snonux/timesamurai/internal/ansi"
-	"github.com/snonux/timesamurai/internal/worktime"
+	"git.buetow.org/timesamurai/internal/ansi"
+	"git.buetow.org/timesamurai/internal/worktime"
 )
 
 var validWeekendDays = map[string]struct{}{

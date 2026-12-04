@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/snonux/timesamurai/internal/ansi"
+	"git.buetow.org/timesamurai/internal/ansi"
 )
 
 func TestPrintWisdomPicksABulletLine(t *testing.T) {

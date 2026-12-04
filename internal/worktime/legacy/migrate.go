@@ -10,7 +10,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/snonux/timesamurai/internal/worktime"
+	"git.buetow.org/timesamurai/internal/worktime"
 )
 
 // ErrAlreadyMigrated indicates the JSONL store already has data for a host

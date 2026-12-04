@@ -11,7 +11,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/snonux/timesamurai/internal"
+	"git.buetow.org/timesamurai/internal"
 )
 
 // TestMain makes the help tests independent of whether `go test` is attached

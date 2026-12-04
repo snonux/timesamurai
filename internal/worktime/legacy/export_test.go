@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/snonux/timesamurai/internal/worktime"
+	"git.buetow.org/timesamurai/internal/worktime"
 )
 
 func TestExportHost_CreatesFile(t *testing.T) {

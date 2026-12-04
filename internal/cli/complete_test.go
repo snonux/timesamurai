@@ -9,8 +9,8 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/snonux/timesamurai/internal/config"
-	"github.com/snonux/timesamurai/internal/worktime"
+	"git.buetow.org/timesamurai/internal/config"
+	"git.buetow.org/timesamurai/internal/worktime"
 )
 
 // completionCmd returns a bare *cobra.Command carrying the same --db/--store

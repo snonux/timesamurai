@@ -23,7 +23,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/snonux/timesamurai/internal/worktime"
+	"git.buetow.org/timesamurai/internal/worktime"
 )
 
 const (

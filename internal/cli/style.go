@@ -18,8 +18,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/snonux/timesamurai/internal/ansi"
-	"github.com/snonux/timesamurai/internal/worktime"
+	"git.buetow.org/timesamurai/internal/ansi"
+	"git.buetow.org/timesamurai/internal/worktime"
 )
 
 // lineStyleWriter wraps a writer so every line written through it gets the

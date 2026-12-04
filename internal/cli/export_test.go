@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/snonux/timesamurai/internal/worktime/legacy"
+	"git.buetow.org/timesamurai/internal/worktime/legacy"
 )
 
 // TestExport_WritesLegacyJSON confirms `work export --db ...` regenerates
