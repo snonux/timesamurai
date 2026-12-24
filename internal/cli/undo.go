@@ -33,6 +33,9 @@ func newUndoCmd() *cobra.Command {
 	return cmd
 }
 
+// runUndo reverts the selected record and then brings the
+// ~/.timesamurai_work_started marker back in step: undoing a start or stop
+// changes whether this machine is working just as running one does.
 func runUndo(cmd *cobra.Command, host string) error {
 	rt, err := newRuntime(cmd)
 	if err != nil {
@@ -48,6 +51,7 @@ func runUndo(cmd *cobra.Command, host string) error {
 	if err != nil {
 		return err
 	}
+	syncWorkMarkerAfterUndo(cmd, rt, undoRecordHost(rec))
 	printUndoResult(cmd, rt.theme, rec, rt.verbose)
 	return nil
 }

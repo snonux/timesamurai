@@ -34,8 +34,10 @@ Run `timesamurai --help` or `timesamurai work <command> --help` for full flag de
 
 `work start` creates the empty marker file `~/.timesamurai_work_started` and
 `work stop` removes it (likewise the `login`/`logout` aliases and the legacy
-`--login`/`--logout` flags), so shell prompts can test for it cheaply. Entries
-recorded with `--host` for another machine leave the marker alone.
+`--login`/`--logout` flags), so shell prompts can test for it cheaply.
+`work undo` sets it to match whether a session is open on this machine.
+Recording an entry for another machine with `--host`, or undoing one, leaves
+the marker alone.
 
 ## Terminal colors
 

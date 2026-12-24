@@ -6,6 +6,7 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
+	"slices"
 
 	"github.com/spf13/cobra"
 
@@ -38,8 +39,7 @@ func workMarkerPath() (string, error) {
 // --host records the entry for another machine. A refused stop
 // (ErrNotLoggedIn: nothing open) also removes it so a stale marker heals; a
 // refused start never creates one, because the open session blocking it may
-// belong to another host. Marker I/O failures only warn: the entry is already
-// persisted and failing now would invite a retry that double-books it.
+// belong to another host.
 func syncWorkMarker(cmd *cobra.Command, rt *runtime, verb string, actionErr error) {
 	start := verb == "start" || verb == "login"
 	switch {
@@ -51,16 +51,42 @@ func syncWorkMarker(cmd *cobra.Command, rt *runtime, verb string, actionErr erro
 	if own, err := resolveHost(rt.cfg); err == nil && rt.host != own {
 		return
 	}
+	setWorkMarker(cmd, rt, start)
+}
+
+// syncWorkMarkerAfterUndo brings the marker back in step after `work undo`
+// reverted an entry belonging to entryHost. The undone operation alone does
+// not tell what the marker should be: another category may still be open
+// here, and a reverted stop may have closed a session of another host. So the
+// store decides: the marker exists if this machine holds an open session.
+//
+// Undoing another host's entry leaves the marker alone, the same rule
+// syncWorkMarker applies to entries recorded with --host. Undo's own --host
+// only selects a log, so rt.host is always this machine here.
+func syncWorkMarkerAfterUndo(cmd *cobra.Command, rt *runtime, entryHost string) {
+	if entryHost != rt.host {
+		return
+	}
+	openHere := slices.ContainsFunc(worktime.OpenSessions(rt.store, rt.cfg.Accounting),
+		func(s worktime.OpenSession) bool { return s.Host == rt.host })
+	setWorkMarker(cmd, rt, openHere)
+}
+
+// setWorkMarker creates the marker when started is true and removes it
+// otherwise. I/O failures only warn: the store change is already persisted,
+// and failing now would invite a retry that double-books the entry or undoes
+// one more.
+func setWorkMarker(cmd *cobra.Command, rt *runtime, started bool) {
 	path, err := workMarkerPath()
 	if err == nil {
-		if start {
+		if started {
 			err = touchMarker(path)
 		} else {
 			err = removeMarker(path)
 		}
 	}
 	if err != nil {
-		fmt.Fprintln(cmd.ErrOrStderr(), rt.errTheme.Wrap(ansi.RoleWarn, fmt.Sprintf("warning: work marker %s: %v", path, err)))
+		_, _ = fmt.Fprintln(cmd.ErrOrStderr(), rt.errTheme.Wrap(ansi.RoleWarn, fmt.Sprintf("warning: work marker %s: %v", path, err)))
 	}
 }
 
